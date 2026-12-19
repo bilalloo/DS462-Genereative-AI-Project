@@ -1,0 +1,5 @@
+__pycache__/
+data/papers/*.pdf
+indexes/
+checkpoints/
+*_runs/

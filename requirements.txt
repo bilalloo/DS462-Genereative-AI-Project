@@ -1,0 +1,23 @@
+# Python 3.10+. On Colab/Kaggle torch is preinstalled; locally: pip install torch first.
+torch>=2.2
+numpy>=1.24
+matplotlib>=3.7
+requests>=2.31
+
+# Phase 2 - RAG
+pymupdf>=1.24
+sentence-transformers>=3.0
+faiss-cpu>=1.8
+rank-bm25>=0.2.2
+gradio>=4.40
+
+# Phase 2/3 - LLM + PEFT
+transformers>=4.45
+accelerate>=0.34
+peft>=0.13
+bitsandbytes>=0.44
+datasets>=2.20
+
+# optional metrics / tests
+bert-score>=0.3.13
+pytest>=8.0
