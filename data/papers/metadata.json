@@ -1,0 +1,688 @@
+[
+  {
+    "paper_id": "P01",
+    "bibkey": "P01_Jiang2023",
+    "arxiv_id": "2305.06983v2",
+    "title": "Active Retrieval Augmented Generation",
+    "abstract": "Despite the remarkable ability of large language models (LMs) to comprehend and generate language, they have a tendency to hallucinate and create factually inaccurate output. Augmenting LMs by retrieving information from external knowledge resources is one promising solution. Most existing retrieval augmented LMs employ a retrieve-and-generate setup that only retrieves information once based on the input. This is limiting, however, in more general scenarios involving generation of long texts, where continually gathering information throughout generation is essential. In this work, we provide a generalized view of active retrieval augmented generation, methods that actively decide when and what to retrieve across the course of the generation. We propose Forward-Looking Active REtrieval augmented generation (FLARE), a generic method which iteratively uses a prediction of the upcoming sentence to anticipate future content, which is then utilized as a query to retrieve relevant documents to regenerate the sentence if it contains low-confidence tokens. We test FLARE along with baselines comprehensively over 4 long-form knowledge-intensive generation tasks/datasets. FLARE achieves superior or competitive performance on all tasks, demonstrating the effectiveness of our method. Code and datasets are available at https://github.com/jzbjyb/FLARE.",
+    "authors": [
+      "Zhengbao Jiang",
+      "Frank F. Xu",
+      "Luyu Gao",
+      "Zhiqing Sun",
+      "Qian Liu",
+      "Jane Dwivedi-Yu",
+      "Yiming Yang",
+      "Jamie Callan",
+      "Graham Neubig"
+    ],
+    "published": "2023-05-11",
+    "primary": "cs.CL",
+    "pdf_url": "https://arxiv.org/pdf/2305.06983v2"
+  },
+  {
+    "paper_id": "P02",
+    "bibkey": "P02_Quinn2024",
+    "arxiv_id": "2412.15246v1",
+    "title": "Accelerating Retrieval-Augmented Generation",
+    "abstract": "An evolving solution to address hallucination and enhance accuracy in large language models (LLMs) is Retrieval-Augmented Generation (RAG), which involves augmenting LLMs with information retrieved from an external knowledge source, such as the web. This paper profiles several RAG execution pipelines and demystifies the complex interplay between their retrieval and generation phases. We demonstrate that while exact retrieval schemes are expensive, they can reduce inference time compared to approximate retrieval variants because an exact retrieval model can send a smaller but more accurate list of documents to the generative model while maintaining the same end-to-end accuracy. This observation motivates the acceleration of the exact nearest neighbor search for RAG. In this work, we design Intelligent Knowledge Store (IKS), a type-2 CXL device that implements a scale-out near-memory acceleration architecture with a novel cache-coherent interface between the host CPU and near-memory accelerators. IKS offers 13.4-27.9x faster exact nearest neighbor search over a 512GB vector database compared with executing the search on Intel Sapphire Rapids CPUs. This higher search performance translates to 1.7-26.3x lower end-to-end inference time for representative RAG applications. IKS is inherently a memory expander; its internal DRAM can be disaggregated and used for other applications running on the server to prevent DRAM, which is the most expensive component in today's servers, from being stranded.",
+    "authors": [
+      "Derrick Quinn",
+      "Mohammad Nouri",
+      "Neel Patel",
+      "John Salihu",
+      "Alireza Salemi",
+      "Sukhan Lee",
+      "Hamed Zamani",
+      "Mohammad Alian"
+    ],
+    "published": "2024-12-14",
+    "primary": "cs.CL",
+    "pdf_url": "https://arxiv.org/pdf/2412.15246v1"
+  },
+  {
+    "paper_id": "P03",
+    "bibkey": "P03_Shapkin2023",
+    "arxiv_id": "2312.08976v2",
+    "title": "Dynamic Retrieval-Augmented Generation",
+    "abstract": "Current state-of-the-art large language models are effective in generating high-quality text and encapsulating a broad spectrum of world knowledge. These models, however, often hallucinate and lack locally relevant factual data. Retrieval-augmented approaches were introduced to overcome these problems and provide more accurate responses. Typically, the retrieved information is simply appended to the main request, restricting the context window size of the model. We propose a novel approach for the Dynamic Retrieval-Augmented Generation (DRAG), based on the entity-augmented generation, which injects compressed embeddings of the retrieved entities into the generative model. The proposed pipeline was developed for code-generation tasks, yet can be transferred to some domains of natural language processing. To train the model, we collect and publish a new project-level code generation dataset. We use it for the evaluation along with publicly available datasets. Our approach achieves several targets: (1) lifting the length limitations of the context window, saving on the prompt size; (2) allowing huge expansion of the number of retrieval entities available for the context; (3) alleviating the problem of misspelling or failing to find relevant entity names. This allows the model to beat all baselines (except GPT-3.5) with a strong margin.",
+    "authors": [
+      "Anton Shapkin",
+      "Denis Litvinov",
+      "Yaroslav Zharov",
+      "Egor Bogomolov",
+      "Timur Galimzyanov",
+      "Timofey Bryksin"
+    ],
+    "published": "2023-12-14",
+    "primary": "cs.SE",
+    "pdf_url": "https://arxiv.org/pdf/2312.08976v2"
+  },
+  {
+    "paper_id": "P04",
+    "bibkey": "P04_Su2025",
+    "arxiv_id": "2501.15915v1",
+    "title": "Parametric Retrieval Augmented Generation",
+    "abstract": "Retrieval-augmented generation (RAG) techniques have emerged as a promising solution to enhance the reliability of large language models (LLMs) by addressing issues like hallucinations, outdated knowledge, and domain adaptation. In particular, existing RAG methods append relevant documents retrieved from external corpus or databases to the input of LLMs to guide their generation process, which we refer to as the in-context knowledge injection method. While this approach is simple and often effective, it has inherent limitations. Firstly, increasing the context length and number of relevant documents can lead to higher computational overhead and degraded performance, especially in complex reasoning tasks. More importantly, in-context knowledge injection operates primarily at the input level, but LLMs store their internal knowledge in their parameters. This gap fundamentally limits the capacity of in-context methods. To this end, we introduce Parametric retrieval-augmented generation (Parametric RAG), a new RAG paradigm that integrates external knowledge directly into the parameters of feed-forward networks (FFN) of an LLM through document parameterization. This approach not only saves online computational costs by eliminating the need to inject multiple documents into the LLMs' input context, but also deepens the integration of external knowledge into the parametric knowledge space of the LLM. Experimental results demonstrate that Parametric RAG substantially enhances both the effectiveness and efficiency of knowledge augmentation in LLMs. Also, it can be combined with in-context RAG methods to achieve even better performance. We have open-sourced all the code, data, and models in the following anonymized GitHub link: https://github.com/oneal2000/PRAG",
+    "authors": [
+      "Weihang Su",
+      "Yichen Tang",
+      "Qingyao Ai",
+      "Junxi Yan",
+      "Changyue Wang",
+      "Hongning Wang",
+      "Ziyi Ye",
+      "Yujia Zhou",
+      "Yiqun Liu"
+    ],
+    "published": "2025-01-27",
+    "primary": "cs.CL",
+    "pdf_url": "https://arxiv.org/pdf/2501.15915v1"
+  },
+  {
+    "paper_id": "P05",
+    "bibkey": "P05_Xu2025",
+    "arxiv_id": "2505.00443v1",
+    "title": "Distributed Retrieval-Augmented Generation",
+    "abstract": "As large language models (LLMs) become increasingly adopted on edge devices, Retrieval-Augmented Generation (RAG) is gaining prominence as a solution to address factual deficiencies and hallucinations by integrating external knowledge. However, centralized RAG architectures face significant challenges in data privacy and scalability. For instance, smart healthcare services often rely on collecting sensitive patient data and building a centralized knowledge base to provide better diagnosis and treatment advice, while privacy concerns significantly impede this process. Besides, maintaining a comprehensive and continuously updated knowledge base is costly, particularly in response to regional epidemics and rapidly mutating viruses. To address these challenges, this paper introduces Distributed Retrieval-Augmented Generation (DRAG), a novel framework that improves data privacy by eliminating the need for a centralized knowledge base and restoring data control to owners. DRAG incorporates a Topic-Aware Random Walk (TARW) algorithm that leverages LLMs to extract query topics and facilitate targeted peer discovery within a peer-to-peer network, enabling efficient knowledge retrieval in decentralized environments. Extensive experiments across three diverse datasets and LLMs demonstrate that DRAG with TARW achieves near-centralized RAG performance by using half as many messages as flooding. The code is available at https://github.com/xuchenhao001/DRAG.",
+    "authors": [
+      "Chenhao Xu",
+      "Longxiang Gao",
+      "Yuan Miao",
+      "Xi Zheng"
+    ],
+    "published": "2025-05-01",
+    "primary": "cs.DC",
+    "pdf_url": "https://arxiv.org/pdf/2505.00443v1"
+  },
+  {
+    "paper_id": "P06",
+    "bibkey": "P06_Yan2024",
+    "arxiv_id": "2401.15884v3",
+    "title": "Corrective Retrieval Augmented Generation",
+    "abstract": "Large language models (LLMs) inevitably exhibit hallucinations since the accuracy of generated texts cannot be secured solely by the parametric knowledge they encapsulate. Although retrieval-augmented generation (RAG) is a practicable complement to LLMs, it relies heavily on the relevance of retrieved documents, raising concerns about how the model behaves if retrieval goes wrong. To this end, we propose the Corrective Retrieval Augmented Generation (CRAG) to improve the robustness of generation. Specifically, a lightweight retrieval evaluator is designed to assess the overall quality of retrieved documents for a query, returning a confidence degree based on which different knowledge retrieval actions can be triggered. Since retrieval from static and limited corpora can only return sub-optimal documents, large-scale web searches are utilized as an extension for augmenting the retrieval results. Besides, a decompose-then-recompose algorithm is designed for retrieved documents to selectively focus on key information and filter out irrelevant information in them. CRAG is plug-and-play and can be seamlessly coupled with various RAG-based approaches. Experiments on four datasets covering short- and long-form generation tasks show that CRAG can significantly improve the performance of RAG-based approaches.",
+    "authors": [
+      "Shi-Qi Yan",
+      "Jia-Chen Gu",
+      "Yun Zhu",
+      "Zhen-Hua Ling"
+    ],
+    "published": "2024-01-29",
+    "primary": "cs.CL",
+    "pdf_url": "https://arxiv.org/pdf/2401.15884v3"
+  },
+  {
+    "paper_id": "P07",
+    "bibkey": "P07_Levy2026",
+    "arxiv_id": "2610.29722v1",
+    "title": "Retrieval Augmented Generation Compositionality",
+    "abstract": "Retrieval Augmented Generation (RAG) grounds large language models in external knowledge. Modern pipelines combine embedding, chunking, retrieval, reranking, query augmentation, context compression, and agentic verification, yet these techniques are typically evaluated one at a time. It remains unclear whether their isolated gains survive composition, whether retrieval quality and answer faithfulness favor the same design choices, and whether conclusions from small corpora hold at large scale. We pre-declare three hypotheses and introduce LASAGNA, an open-source framework for controlled RAG evaluation. We test 450 configurations across eight benchmarks and corpora ranging from 5K to 200K documents. Three findings emerge. First, individually strong techniques from different phases of a RAG pipeline do not necessarily compose: three retrieval techniques predict a +47% combined improvement but deliver only +17% when used together. Second, component gains stack differently for retrieval and faithfulness, and optimizing one can hurt the other. Third, the best composition changes as the corpus grows: the combination that wins on a small corpus may not remain best at large scale. These findings show that gains measured in isolation are not reliable predictors of realistic performance, and that new RAG techniques should be tested with the full surrounding stack. We call on researchers to do so and supply LASAGNA to simplify these experiments.",
+    "authors": [
+      "Ido Levy",
+      "Segev Shlomov",
+      "Leshem Choshen"
+    ],
+    "published": "2026-10-21",
+    "primary": "cs.CL",
+    "pdf_url": "https://arxiv.org/pdf/2610.29722v1"
+  },
+  {
+    "paper_id": "P08",
+    "bibkey": "P08_Muhamed2025",
+    "arxiv_id": "2504.01883v1",
+    "title": "CoRAG: Collaborative Retrieval-Augmented Generation",
+    "abstract": "Retrieval-Augmented Generation (RAG) models excel in knowledge-intensive tasks, especially under few-shot learning constraints. We introduce CoRAG, a framework extending RAG to collaborative settings, where clients jointly train a shared model using a collaborative passage store. To evaluate CoRAG, we introduce CRAB, a benchmark for collaborative homogeneous open-domain question answering. Our experiments demonstrate that CoRAG consistently outperforms both parametric collaborative learning methods and locally trained RAG models in low-resource scenarios. Further analysis reveals the critical importance of relevant passages within the shared store, the surprising benefits of incorporating irrelevant passages, and the potential for hard negatives to negatively impact performance. This introduces a novel consideration in collaborative RAG: the trade-off between leveraging a collectively enriched knowledge base and the potential risk of incorporating detrimental passages from other clients. Our findings underscore the viability of CoRAG, while also highlighting key design challenges and promising avenues for future research.",
+    "authors": [
+      "Aashiq Muhamed",
+      "Mona Diab",
+      "Virginia Smith"
+    ],
+    "published": "2025-04-02",
+    "primary": "cs.AI",
+    "pdf_url": "https://arxiv.org/pdf/2504.01883v1"
+  },
+  {
+    "paper_id": "P09",
+    "bibkey": "P09_Wang2026",
+    "arxiv_id": "2610.30728v1",
+    "title": "Federated Graph Retrieval-Augmented Generation",
+    "abstract": "Graph Retrieval-Augmented Generation (GraphRAG) leverages centralized knowledge graphs to enhance large language models with structured knowledge retrieval. However, real-world knowledge is inherently distributed across multiple organizations rather than being centrally accessible. Privacy constraints further prohibit sharing entire local knowledge graphs, preventing GraphRAG from effectively retrieving and utilizing distributed knowledge. To this end, we propose Federated GraphRAG (FedGRAG), a unified framework for distributed graph retrieval and knowledge-enhanced generation over multiple clients with knowledge graphs. Specifically, we address two fundamental challenges in federated GraphRAG. First, the absence of a global knowledge graph makes unified retrieval impossible. To address this, we develop a Federated Knowledge Routing mechanism that efficiently identifies relevant clients through lightweight knowledge indices without exposing local graph structures. Second, local graph memory cannot be shared directly because it contains sensitive entities and knowledge information. We therefore propose a controlled-disclosure evidence construction method. It extracts retrieved evidence subgraphs and converts them into an evidence abstract, enabling evidence conversion and reconstruction on the server. Extensive experiments demonstrate that Federated GraphRAG consistently outperforms existing baselines in both retrieval and downstream generation tasks, establishing a new paradigm for deploying GraphRAG in federated environments.",
+    "authors": [
+      "Xiaobao Wang",
+      "Renda Han",
+      "Zhiliang Xia",
+      "Meng Liu",
+      "Renxiang Guan",
+      "Di Jin"
+    ],
+    "published": "2026-10-22",
+    "primary": "cs.LG",
+    "pdf_url": "https://arxiv.org/pdf/2610.30728v1"
+  },
+  {
+    "paper_id": "P10",
+    "bibkey": "P10_Hu2024",
+    "arxiv_id": "2405.16506v3",
+    "title": "GRAG: Graph Retrieval-Augmented Generation",
+    "abstract": "Naive Retrieval-Augmented Generation (RAG) focuses on individual documents during retrieval and, as a result, falls short in handling networked documents which are very popular in many applications such as citation graphs, social media, and knowledge graphs. To overcome this limitation, we introduce Graph Retrieval-Augmented Generation (GRAG), which tackles the fundamental challenges in retrieving textual subgraphs and integrating the joint textual and topological information into Large Language Models (LLMs) to enhance its generation. To enable efficient textual subgraph retrieval, we propose a novel divide-and-conquer strategy that retrieves the optimal subgraph structure in linear time. To achieve graph context-aware generation, incorporate textual graphs into LLMs through two complementary views-the text view and the graph view-enabling LLMs to more effectively comprehend and utilize the graph context. Extensive experiments on graph reasoning benchmarks demonstrate that in scenarios requiring multi-hop reasoning on textual graphs, our GRAG approach significantly outperforms current state-of-the-art RAG methods. Our datasets as well as codes of GRAG are available at https://github.com/HuieL/GRAG.",
+    "authors": [
+      "Yuntong Hu",
+      "Zhihan Lei",
+      "Zheng Zhang",
+      "Bo Pan",
+      "Chen Ling",
+      "Liang Zhao"
+    ],
+    "published": "2024-05-26",
+    "primary": "cs.LG",
+    "pdf_url": "https://arxiv.org/pdf/2405.16506v3"
+  },
+  {
+    "paper_id": "P11",
+    "bibkey": "P11_Zhang2025",
+    "arxiv_id": "2512.15233v2",
+    "title": "Null-LoRA: Low-Rank Adaptation on Null Space",
+    "abstract": "Parameter-efficient fine-tuning methods have gained considerable popularity for adapting large-scale models to downstream tasks, particularly LoRA and its variants. Existing methods perform low-rank adaptation over the full parameter space. However, fine-tuning within a subspace can achieve comparable effectiveness. Inspired by the observation that pre-trained models possess non-trivial null spaces, we propose Null-space based Low-Rank Adaptation (Null-LoRA). Null-LoRA effectively reduces redundancy and enhances effective rank by freezing portions of the low-rank matrices. To further improve parameter efficiency, Null-LoRA constrains the entire incremental update within the null space, maximizing the utilization of incremental updates to adapt to new task paradigms. Null-LoRA surpasses the state of the art with fewer parameters in extensive experiments across image-text retrieval and visual question answering tasks.",
+    "authors": [
+      "Yi Zhang",
+      "Yulei Kang",
+      "Haoxuan Chen",
+      "Jinxuan Li",
+      "Jian-Fang Hu"
+    ],
+    "published": "2025-12-17",
+    "primary": "cs.CV",
+    "pdf_url": "https://arxiv.org/pdf/2512.15233v2"
+  },
+  {
+    "paper_id": "P12",
+    "bibkey": "P12_Wan2026",
+    "arxiv_id": "2609.12327v1",
+    "title": "LoRA-RC: Reservoir Computing with Low-Rank Adaptation",
+    "abstract": "Reservoir computing (RC) trains only a linear readout over a fixed recurrent layer, making it fast and data-efficient for online prediction. However, a static reservoir degrades under system drift, readout-only adaptation is then insufficient, and unconstrained reservoir adaptation can destroy the echo-state and incremental stability properties that make RC reliable. This paper proposes LoRA-RC, which adapts the recurrent matrix through a low-rank correction driven by streaming prediction errors. The base reservoir and adaptation bases are fixed offline; a small core matrix is adapted online, projected onto a spectral-norm ball, and low-pass filtered at each step. The projection guarantees that every applied recurrent matrix remains within a certified contraction set, and an incremental input-to-state stability bound is established for the reservoir along each online adaptation path, with path-independent rate and gain. On a Lorenz system with an abrupt parameter drift, LoRA-RC cuts post-drift prediction error by 56% versus a fixed RC and 51% versus readout-only adaptation; ablations over 20 seeds show that removing the projection inflates this error by more than a factor of 40.",
+    "authors": [
+      "Wenbin Wan"
+    ],
+    "published": "2026-09-11",
+    "primary": "cs.AI",
+    "pdf_url": "https://arxiv.org/pdf/2609.12327v1"
+  },
+  {
+    "paper_id": "P13",
+    "bibkey": "P13_Hu2021",
+    "arxiv_id": "2106.09685v2",
+    "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+    "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA.",
+    "authors": [
+      "Edward J. Hu",
+      "Yelong Shen",
+      "Phillip Wallis",
+      "Zeyuan Allen-Zhu",
+      "Yuanzhi Li",
+      "Shean Wang",
+      "Lu Wang",
+      "Weizhu Chen"
+    ],
+    "published": "2021-06-17",
+    "primary": "cs.CL",
+    "pdf_url": "https://arxiv.org/pdf/2106.09685v2"
+  },
+  {
+    "paper_id": "P14",
+    "bibkey": "P14_Wang2024",
+    "arxiv_id": "2407.05000v2",
+    "title": "LoRA-GA: Low-Rank Adaptation with Gradient Approximation",
+    "abstract": "Fine-tuning large-scale pretrained models is prohibitively expensive in terms of computational and memory costs. LoRA, as one of the most popular Parameter-Efficient Fine-Tuning (PEFT) methods, offers a cost-effective alternative by fine-tuning an auxiliary low-rank model that has significantly fewer parameters. Although LoRA reduces the computational and memory requirements significantly at each iteration, extensive empirical evidence indicates that it converges at a considerably slower rate compared to full fine-tuning, ultimately leading to increased overall compute and often worse test performance. In our paper, we perform an in-depth investigation of the initialization method of LoRA and show that careful initialization (without any change of the architecture and the training algorithm) can significantly enhance both efficiency and performance. In particular, we introduce a novel initialization method, LoRA-GA (Low Rank Adaptation with Gradient Approximation), which aligns the gradients of low-rank matrix product with those of full fine-tuning at the first step. Our extensive experiments demonstrate that LoRA-GA achieves a convergence rate comparable to that of full fine-tuning (hence being significantly faster than vanilla LoRA as well as various recent improvements) while simultaneously attaining comparable or even better performance. For example, on the subset of the GLUE dataset with T5-Base, LoRA-GA outperforms LoRA by 5.69% on average. On larger models such as Llama 2-7B, LoRA-GA shows performance improvements of 0.34, 11.52%, and 5.05% on MT-bench, GSM8K, and Human-eval, respectively. Additionally, we observe up to 2-4 times convergence speed improvement compared to vanilla LoRA, validating its effectiveness in accelerating convergence and enhancing model performance. Code is available at https://github.com/Outsider565/LoRA-GA.",
+    "authors": [
+      "Shaowen Wang",
+      "Linxi Yu",
+      "Jian Li"
+    ],
+    "published": "2024-07-06",
+    "primary": "cs.LG",
+    "pdf_url": "https://arxiv.org/pdf/2407.05000v2"
+  },
+  {
+    "paper_id": "P15",
+    "bibkey": "P15_Hayou2024",
+    "arxiv_id": "2402.12354v2",
+    "title": "LoRA+: Efficient Low Rank Adaptation of Large Models",
+    "abstract": "In this paper, we show that Low Rank Adaptation (LoRA) as originally introduced in Hu et al. (2021) leads to suboptimal finetuning of models with large width (embedding dimension). This is due to the fact that adapter matrices A and B in LoRA are updated with the same learning rate. Using scaling arguments for large width networks, we demonstrate that using the same learning rate for A and B does not allow efficient feature learning. We then show that this suboptimality of LoRA can be corrected simply by setting different learning rates for the LoRA adapter matrices A and B with a well-chosen ratio. We call this proposed algorithm LoRA$+$. In our extensive experiments, LoRA$+$ improves performance (1-2 $\\%$ improvements) and finetuning speed (up to $\\sim$ 2X SpeedUp), at the same computational cost as LoRA.",
+    "authors": [
+      "Soufiane Hayou",
+      "Nikhil Ghosh",
+      "Bin Yu"
+    ],
+    "published": "2024-02-19",
+    "primary": "cs.LG",
+    "pdf_url": "https://arxiv.org/pdf/2402.12354v2"
+  },
+  {
+    "paper_id": "P16",
+    "bibkey": "P16_Ruan2024",
+    "arxiv_id": "2404.07919v2",
+    "title": "ST-LoRA: Low-rank Adaptation for Spatio-Temporal Forecasting",
+    "abstract": "Spatio-temporal forecasting is essential for understanding future dynamics within real-world systems by leveraging historical data from multiple locations. Existing methods often prioritize the development of intricate neural networks to capture the complex dependencies of the data. These methods neglect node-level heterogeneity and face over-parameterization when attempting to model node-specific characteristics. In this paper, we present a novel low-rank adaptation framework for existing spatio-temporal prediction models, termed \\model, which alleviates the aforementioned problems through node-level adjustments. Specifically, we introduce the node-adaptive low-rank layer and node-specific predictor, capturing the complex functional characteristics of nodes while maintaining computational efficiency. Extensive experiments on multiple real-world datasets demonstrate that our method consistently achieves superior performance across various forecasting models with minimal computational overhead, improving performance by 7% with only 1% additional parameter cost. The source code is available at https://github.com/RWLinno/ST-LoRA.",
+    "authors": [
+      "Weilin Ruan",
+      "Wei Chen",
+      "Xilin Dang",
+      "Jianxiang Zhou",
+      "Weichuang Li",
+      "Xu Liu",
+      "Yuxuan Liang"
+    ],
+    "published": "2024-04-11",
+    "primary": "cs.LG",
+    "pdf_url": "https://arxiv.org/pdf/2404.07919v2"
+  },
+  {
+    "paper_id": "P17",
+    "bibkey": "P17_Yang2024",
+    "arxiv_id": "2410.09437v3",
+    "title": "MTL-LoRA: Low-Rank Adaptation for Multi-Task Learning",
+    "abstract": "Parameter-efficient fine-tuning (PEFT) has been widely employed for domain adaptation, with LoRA being one of the most prominent methods due to its simplicity and effectiveness. However, in multi-task learning (MTL) scenarios, LoRA tends to obscure the distinction between tasks by projecting sparse high-dimensional features from different tasks into the same dense low-dimensional intrinsic space. This leads to task interference and suboptimal performance for LoRA and its variants. To tackle this challenge, we propose MTL-LoRA, which retains the advantages of low-rank adaptation while significantly enhancing MTL capabilities. MTL-LoRA augments LoRA by incorporating additional task-adaptive parameters that differentiate task-specific information and capture shared knowledge across various tasks within low-dimensional spaces. This approach enables pre-trained models to jointly adapt to different target domains with a limited number of trainable parameters. Comprehensive experimental results, including evaluations on public academic benchmarks for natural language understanding, commonsense reasoning, and image-text understanding, as well as real-world industrial text Ads relevance datasets, demonstrate that MTL-LoRA outperforms LoRA and its various variants with comparable or even fewer learnable parameters in MTL setting.",
+    "authors": [
+      "Yaming Yang",
+      "Dilxat Muhtar",
+      "Yelong Shen",
+      "Yuefeng Zhan",
+      "Jianfeng Liu",
+      "Yujing Wang",
+      "Hao Sun",
+      "Denvy Deng",
+      "Feng Sun",
+      "Qi Zhang",
+      "Weizhu Chen",
+      "Yunhai Tong"
+    ],
+    "published": "2024-10-12",
+    "primary": "cs.LG",
+    "pdf_url": "https://arxiv.org/pdf/2410.09437v3"
+  },
+  {
+    "paper_id": "P18",
+    "bibkey": "P18_Wu2026",
+    "arxiv_id": "2603.05204v1",
+    "title": "Stable-LoRA: Stabilizing Feature Learning of Low-Rank Adaptation",
+    "abstract": "Low-Rank Adaptation (LoRA) is a widely adopted parameter-efficient method for fine-tuning Large Langauge Models. It updates the weight matrix as $W=W_0+sBA$, where $W_0$ is the original frozen weight, $s$ is a scaling factor and $A$,$B$ are trainable low-rank matrices. Despite its robust empirical effectiveness, the theoretical foundations of LoRA remain insufficiently understood, particularly with respect to feature learning stability. In this paper, we first establish that, LoRA can, in principle, naturally achieve and sustain stable feature learning (i.e., be self-stabilized) under appropriate hyper-parameters and initializations of $A$ and $B$. However, we also uncover a fundamental limitation that the necessary non-zero initialization of $A$ compromises self-stability, leading to suboptimal performances. To address this challenge, we propose Stable-LoRA, a weight-shrinkage optimization strategy that dynamically enhances stability of LoRA feature learning. By progressively shrinking $A$ during the earliest training steps, Stable-LoRA is both theoretically and empirically validated to effectively eliminate instability of LoRA feature learning while preserving the benefits of the non-zero start. Experiments show that Stable-LoRA consistently outperforms other baselines across diverse models and tasks, with no additional memory usage and only negligible computation overheads. The code is available at https://github.com/Yize-Wu/Stable-LoRA.",
+    "authors": [
+      "Yize Wu",
+      "Ke Gao",
+      "Ling Li",
+      "Yanjun Wu"
+    ],
+    "published": "2026-03-05",
+    "primary": "cs.LG",
+    "pdf_url": "https://arxiv.org/pdf/2603.05204v1"
+  },
+  {
+    "paper_id": "P19",
+    "bibkey": "P19_Sokolov2025",
+    "arxiv_id": "2508.03820v1",
+    "title": "Bernoulli-LoRA: A Theoretical Framework for Randomized Low-Rank Adaptation",
+    "abstract": "Parameter-efficient fine-tuning (PEFT) has emerged as a crucial approach for adapting large foundational models to specific tasks, particularly as model sizes continue to grow exponentially. Among PEFT methods, Low-Rank Adaptation (LoRA) (arXiv:2106.09685) stands out for its effectiveness and simplicity, expressing adaptations as a product of two low-rank matrices. While extensive empirical studies demonstrate LoRA's practical utility, theoretical understanding of such methods remains limited. Recent work on RAC-LoRA (arXiv:2410.08305) took initial steps toward rigorous analysis. In this work, we introduce Bernoulli-LoRA, a novel theoretical framework that unifies and extends existing LoRA approaches. Our method introduces a probabilistic Bernoulli mechanism for selecting which matrix to update. This approach encompasses and generalizes various existing update strategies while maintaining theoretical tractability. Under standard assumptions from non-convex optimization literature, we analyze several variants of our framework: Bernoulli-LoRA-GD, Bernoulli-LoRA-SGD, Bernoulli-LoRA-PAGE, Bernoulli-LoRA-MVR, Bernoulli-LoRA-QGD, Bernoulli-LoRA-MARINA, and Bernoulli-LoRA-EF21, establishing convergence guarantees for each variant. Additionally, we extend our analysis to convex non-smooth functions, providing convergence rates for both constant and adaptive (Polyak-type) stepsizes. Through extensive experiments on various tasks, we validate our theoretical findings and demonstrate the practical efficacy of our approach. This work is a step toward developing theoretically grounded yet practically effective PEFT methods.",
+    "authors": [
+      "Igor Sokolov",
+      "Abdurakhmon Sadiev",
+      "Yury Demidovich",
+      "Fawaz S Al-Qahtani",
+      "Peter Richt\u00e1rik"
+    ],
+    "published": "2025-08-05",
+    "primary": "cs.LG",
+    "pdf_url": "https://arxiv.org/pdf/2508.03820v1"
+  },
+  {
+    "paper_id": "P20",
+    "bibkey": "P20_Chen2026",
+    "arxiv_id": "2605.28495v1",
+    "title": "Janus-LoRA: A Balanced Low-Rank Adaptation for Continual Learning",
+    "abstract": "Low-Rank Adaptation (LoRA) has emerged as a promising paradigm for Continual Learning. It independently updates its low-rank factors ($A$ and $B$), creating a composite update to the full weight matrix through their interaction. To prevent catastrophic forgetting, this update should remain orthogonal to the task-specific subspace that contains previously learned knowledge. However, we identify that this composite update systematically violates this orthogonality, reintroducing interference and undermining stability. Furthermore, naively enforcing this orthogonality compromises plasticity, disrupting the delicate stability-plasticity trade-off. To resolve these issues, we propose \\textbf{Janus-LoRA}, a framework that restores this balance through two novel components. Specifically, we first introduce Gradient Rectification, a closed-form solution that mathematically decouples LoRA's factor updates, enforcing orthogonality against the historical knowledge subspace identified by an efficient Online Estimation. Next, to enhance plasticity, we introduce a Decoupled Margin Loss that promotes feature-level separation by pushing new feature representations away from old ones, thus creating distinct, low-interference regions for new learning. Comprehensive experiments on challenging benchmarks demonstrate that by harmonizing parameter-level orthogonality with feature-level separation, Janus-LoRA achieves a superior balance and establishes new state-of-the-art performance.",
+    "authors": [
+      "Cheng Chen",
+      "Pengpeng Zeng",
+      "Yuyu Guo",
+      "Lianli Gao",
+      "Hengtao Shen",
+      "Jingkuan Song"
+    ],
+    "published": "2026-05-27",
+    "primary": "cs.CV",
+    "pdf_url": "https://arxiv.org/pdf/2605.28495v1"
+  },
+  {
+    "paper_id": "P21",
+    "bibkey": "P21_Chen2024",
+    "arxiv_id": "2405.05493v1",
+    "title": "Parameter-Efficient Fine-Tuning With Adapters",
+    "abstract": "In the arena of language model fine-tuning, the traditional approaches, such as Domain-Adaptive Pretraining (DAPT) and Task-Adaptive Pretraining (TAPT), although effective, but computational intensive. This research introduces a novel adaptation method utilizing the UniPELT framework as a base and added a PromptTuning Layer, which significantly reduces the number of trainable parameters while maintaining competitive performance across various benchmarks. Our method employs adapters, which enable efficient transfer of pretrained models to new tasks with minimal retraining of the base model parameters. We evaluate our approach using three diverse datasets: the GLUE benchmark, a domain-specific dataset comprising four distinct areas, and the Stanford Question Answering Dataset 1.1 (SQuAD). Our results demonstrate that our customized adapter-based method achieves performance comparable to full model fine-tuning, DAPT+TAPT and UniPELT strategies while requiring fewer or equivalent amount of parameters. This parameter efficiency not only alleviates the computational burden but also expedites the adaptation process. The study underlines the potential of adapters in achieving high performance with significantly reduced resource consumption, suggesting a promising direction for future research in parameter-efficient fine-tuning.",
+    "authors": [
+      "Keyu Chen",
+      "Yuan Pang",
+      "Zi Yang"
+    ],
+    "published": "2024-05-09",
+    "primary": "cs.CL",
+    "pdf_url": "https://arxiv.org/pdf/2405.05493v1"
+  },
+  {
+    "paper_id": "P22",
+    "bibkey": "P22_Chen2023",
+    "arxiv_id": "2301.01821v1",
+    "title": "Parameter-Efficient Fine-Tuning Design Spaces",
+    "abstract": "Parameter-efficient fine-tuning aims to achieve performance comparable to fine-tuning, using fewer trainable parameters. Several strategies (e.g., Adapters, prefix tuning, BitFit, and LoRA) have been proposed. However, their designs are hand-crafted separately, and it remains unclear whether certain design patterns exist for parameter-efficient fine-tuning. Thus, we present a parameter-efficient fine-tuning design paradigm and discover design patterns that are applicable to different experimental settings. Instead of focusing on designing another individual tuning strategy, we introduce parameter-efficient fine-tuning design spaces that parameterize tuning structures and tuning strategies. Specifically, any design space is characterized by four components: layer grouping, trainable parameter allocation, tunable groups, and strategy assignment. Starting from an initial design space, we progressively refine the space based on the model quality of each design choice and make greedy selection at each stage over these four components. We discover the following design patterns: (i) group layers in a spindle pattern; (ii) allocate the number of trainable parameters to layers uniformly; (iii) tune all the groups; (iv) assign proper tuning strategies to different groups. These design patterns result in new parameter-efficient fine-tuning methods. We show experimentally that these methods consistently and significantly outperform investigated parameter-efficient fine-tuning strategies across different backbone models and different tasks in natural language processing.",
+    "authors": [
+      "Jiaao Chen",
+      "Aston Zhang",
+      "Xingjian Shi",
+      "Mu Li",
+      "Alex Smola",
+      "Diyi Yang"
+    ],
+    "published": "2023-01-04",
+    "primary": "cs.CL",
+    "pdf_url": "https://arxiv.org/pdf/2301.01821v1"
+  },
+  {
+    "paper_id": "P23",
+    "bibkey": "P23_Chen2024",
+    "arxiv_id": "2407.19342v4",
+    "title": "Parameter-Efficient Fine-Tuning via Circular Convolution",
+    "abstract": "Low-Rank Adaptation (LoRA) has gained popularity for fine-tuning large foundation models, leveraging low-rank matrices $\\mathbf{A}$ and $\\mathbf{B}$ to represent weight changes (i.e., $\u0394\\mathbf{W} = \\mathbf{B} \\mathbf{A}$). This method reduces trainable parameters and mitigates heavy memory consumption associated with full delta matrices by sequentially multiplying $\\mathbf{A}$ and $\\mathbf{B}$ with the activation. Despite its success, the intrinsic low-rank characteristic may limit its performance. Although several variants have been proposed to address this issue, they often overlook the crucial computational and memory efficiency brought by LoRA. In this paper, we propose Circular Convolution Adaptation (C$^3$A), which not only achieves high-rank adaptation with enhanced performance but also excels in both computational power and memory utilization. Extensive experiments demonstrate that C$^3$A consistently outperforms LoRA and its variants across various fine-tuning tasks.",
+    "authors": [
+      "Aochuan Chen",
+      "Jiashun Cheng",
+      "Zijing Liu",
+      "Ziqi Gao",
+      "Fugee Tsung",
+      "Yu Li",
+      "Jia Li"
+    ],
+    "published": "2024-07-27",
+    "primary": "cs.LG",
+    "pdf_url": "https://arxiv.org/pdf/2407.19342v4"
+  },
+  {
+    "paper_id": "P24",
+    "bibkey": "P24_KoikeAkino2025",
+    "arxiv_id": "2503.05431v1",
+    "title": "Quantum-PEFT: Ultra parameter-efficient fine-tuning",
+    "abstract": "This paper introduces Quantum-PEFT that leverages quantum computations for parameter-efficient fine-tuning (PEFT). Unlike other additive PEFT methods, such as low-rank adaptation (LoRA), Quantum-PEFT exploits an underlying full-rank yet surprisingly parameter efficient quantum unitary parameterization. With the use of Pauli parameterization, the number of trainable parameters grows only logarithmically with the ambient dimension, as opposed to linearly as in LoRA-based PEFT methods. Quantum-PEFT achieves vanishingly smaller number of trainable parameters than the lowest-rank LoRA as dimensions grow, enhancing parameter efficiency while maintaining a competitive performance. We apply Quantum-PEFT to several transfer learning benchmarks in language and vision, demonstrating significant advantages in parameter efficiency.",
+    "authors": [
+      "Toshiaki Koike-Akino",
+      "Francesco Tonin",
+      "Yongtao Wu",
+      "Frank Zhengqing Wu",
+      "Leyla Naz Candogan",
+      "Volkan Cevher"
+    ],
+    "published": "2025-03-07",
+    "primary": "cs.LG",
+    "pdf_url": "https://arxiv.org/pdf/2503.05431v1"
+  },
+  {
+    "paper_id": "P25",
+    "bibkey": "P25_He2023",
+    "arxiv_id": "2303.08566v2",
+    "title": "Sensitivity-Aware Visual Parameter-Efficient Fine-Tuning",
+    "abstract": "Visual Parameter-Efficient Fine-Tuning (PEFT) has become a powerful alternative for full fine-tuning so as to adapt pre-trained vision models to downstream tasks, which only tunes a small number of parameters while freezing the vast majority ones to ease storage burden and optimization difficulty. However, existing PEFT methods introduce trainable parameters to the same positions across different tasks depending solely on human heuristics and neglect the domain gaps. To this end, we study where to introduce and how to allocate trainable parameters by proposing a novel Sensitivity-aware visual Parameter-efficient fine-Tuning (SPT) scheme, which adaptively allocates trainable parameters to task-specific important positions given a desired tunable parameter budget. Specifically, our SPT first quickly identifies the sensitive parameters that require tuning for a given task in a data-dependent way. Next, our SPT further boosts the representational capability for the weight matrices whose number of sensitive parameters exceeds a pre-defined threshold by utilizing existing structured tuning methods, e.g., LoRA [23] or Adapter [22], to replace directly tuning the selected sensitive parameters (unstructured tuning) under the budget. Extensive experiments on a wide range of downstream recognition tasks show that our SPT is complementary to the existing PEFT methods and largely boosts their performance, e.g., SPT improves Adapter with supervised pre-trained ViT-B/16 backbone by 4.2% and 1.4% mean Top-1 accuracy, reaching SOTA performance on FGVC and VTAB-1k benchmarks, respectively. Source code is at https://github.com/ziplab/SPT",
+    "authors": [
+      "Haoyu He",
+      "Jianfei Cai",
+      "Jing Zhang",
+      "Dacheng Tao",
+      "Bohan Zhuang"
+    ],
+    "published": "2023-03-15",
+    "primary": "cs.CV",
+    "pdf_url": "https://arxiv.org/pdf/2303.08566v2"
+  },
+  {
+    "paper_id": "P26",
+    "bibkey": "P26_Garg2026",
+    "arxiv_id": "2606.04325v1",
+    "title": "Parameter-Efficient Fine-Tuning with Learnable Rank",
+    "abstract": "Low-Rank Adaptation (LoRA) is a popular parameter-efficient fine-tuning (PEFT) method that restricts weight updates to low-rank adapters, introducing a fixed low-rank inductive bias by optimizing in a low-dimensional subspace. In this work, we question whether a fixed-rank constraint is the most effective inductive bias for parameter-efficient fine-tuning. We introduce *Learnable Rank LoRA (LR-LoRA)*, a PEFT method in which the adapter rank is learned during the training process. Instead of prescribing a uniform rank for all adapter layers, LR-LoRA allows the optimizer to determine the appropriate rank for each layer. Using this approach, we find substantial layer-wise variation in the learned ranks, with the attention and MLP layers in the transformer models exhibiting systematically different rank preferences. Across a range of language understanding and commonsense reasoning benchmarks, LR-LoRA achieves state-of-the-art performance in most settings and consistently outperforms strong PEFT baselines, demonstrating that a learnable rank provides a more flexible and effective inductive bias than fixed-rank adaptations.",
+    "authors": [
+      "Arpit Garg",
+      "Simon Lucey",
+      "Hemanth Saratchandran"
+    ],
+    "published": "2026-06-03",
+    "primary": "cs.CL",
+    "pdf_url": "https://arxiv.org/pdf/2606.04325v1"
+  },
+  {
+    "paper_id": "P27",
+    "bibkey": "P27_Li2025",
+    "arxiv_id": "2503.16991v3",
+    "title": "TRACE: Time SeRies PArameter EffiCient FinE-tuning",
+    "abstract": "We propose an efficient fine-tuning method for time series foundation models, termed TRACE: Time Series Parameter Efficient Fine-tuning. While pretrained time series foundation models are gaining popularity, they face the following challenges: (1) Unlike natural language tasks, time series data vary in frequency, channel numbers, historical/prediction lengths. For long-term forecasting tasks in particular, tailored fine-tuning can significantly enhance performance.(2) Existing parameter-efficient tuning methods like LoRA remain applicable but require adaptation to temporal characteristics. To address these challenges, our TRACE framework introduces two key innovations: (1) Gated DSIC (Gated Dynamic Simulation Importance Calculation), an unbiased LoRA module importance selection mechanism that ensures conditional parameter consistency before and after masking. Experiments demonstrate that Gated DSIC outperforms common fine-tuning. (2) Reconstructed prediction heads for long-term forecasting tasks, which achieve comparable or superior performance to linear probing heads while drastically reducing parameter counts. Extensive experiments on long-/short-term forecasting, anomaly detection and natural language tasks across diverse datasets, coupled with ablation studies, validate the effectiveness of our method.",
+    "authors": [
+      "Yuze Li",
+      "Wei Zhu"
+    ],
+    "published": "2025-03-21",
+    "primary": "cs.LG",
+    "pdf_url": "https://arxiv.org/pdf/2503.16991v3"
+  },
+  {
+    "paper_id": "P28",
+    "bibkey": "P28_Zhang2025",
+    "arxiv_id": "2501.13787v1",
+    "title": "Parameter-Efficient Fine-Tuning for Foundation Models",
+    "abstract": "This survey delves into the realm of Parameter-Efficient Fine-Tuning (PEFT) within the context of Foundation Models (FMs). PEFT, a cost-effective fine-tuning technique, minimizes parameters and computational complexity while striving for optimal downstream task performance. FMs, like ChatGPT, DALL-E, and LLaVA specialize in language understanding, generative tasks, and multimodal tasks, trained on diverse datasets spanning text, images, and videos. The diversity of FMs guides various adaptation strategies for PEFT. Therefore, this survey aims to provide a comprehensive overview of PEFT techniques applied to diverse FMs and address critical gaps in understanding the techniques, trends, and applications. We start by providing a detailed development of FMs and PEFT. Subsequently, we systematically review the key categories and core mechanisms of PEFT across diverse FMs to offer a comprehensive understanding of trends. We also explore the most recent applications across various FMs to demonstrate the versatility of PEFT, shedding light on the integration of systematic PEFT methods with a range of FMs. Furthermore, we identify potential research and development directions for improving PEFTs in the future. This survey provides a valuable resource for both newcomers and experts seeking to understand and use the power of PEFT across FMs. All reviewed papers are listed at \\url{https://github.com/THUDM/Awesome-Parameter-Efficient-Fine-Tuning-for-Foundation-Models}.",
+    "authors": [
+      "Dan Zhang",
+      "Tao Feng",
+      "Lilong Xue",
+      "Yuandong Wang",
+      "Yuxiao Dong",
+      "Jie Tang"
+    ],
+    "published": "2025-01-23",
+    "primary": "cs.CL",
+    "pdf_url": "https://arxiv.org/pdf/2501.13787v1"
+  },
+  {
+    "paper_id": "P29",
+    "bibkey": "P29_Fu2022",
+    "arxiv_id": "2211.15583v1",
+    "title": "On the Effectiveness of Parameter-Efficient Fine-Tuning",
+    "abstract": "Fine-tuning pre-trained models has been ubiquitously proven to be effective in a wide range of NLP tasks. However, fine-tuning the whole model is parameter inefficient as it always yields an entirely new model for each task. Currently, many research works propose to only fine-tune a small portion of the parameters while keeping most of the parameters shared across different tasks. These methods achieve surprisingly good performance and are shown to be more stable than their corresponding fully fine-tuned counterparts. However, such kind of methods is still not well understood. Some natural questions arise: How does the parameter sparsity lead to promising performance? Why is the model more stable than the fully fine-tuned models? How to choose the tunable parameters? In this paper, we first categorize the existing methods into random approaches, rule-based approaches, and projection-based approaches based on how they choose which parameters to tune. Then, we show that all of the methods are actually sparse fine-tuned models and conduct a novel theoretical analysis of them. We indicate that the sparsity is actually imposing a regularization on the original model by controlling the upper bound of the stability. Such stability leads to better generalization capability which has been empirically observed in a lot of recent research works. Despite the effectiveness of sparsity grounded by our theory, it still remains an open problem of how to choose the tunable parameters. To better choose the tunable parameters, we propose a novel Second-order Approximation Method (SAM) which approximates the original problem with an analytically solvable optimization function. The tunable parameters are determined by directly optimizing the approximation function. The experimental results show that our proposed SAM model outperforms many strong baseline models and it also verifies our theoretical analysis.",
+    "authors": [
+      "Zihao Fu",
+      "Haoran Yang",
+      "Anthony Man-Cho So",
+      "Wai Lam",
+      "Lidong Bing",
+      "Nigel Collier"
+    ],
+    "published": "2022-11-28",
+    "primary": "cs.CL",
+    "pdf_url": "https://arxiv.org/pdf/2211.15583v1"
+  },
+  {
+    "paper_id": "P30",
+    "bibkey": "P30_Karaboghossian2026",
+    "arxiv_id": "2612.07352v1",
+    "title": "Embedding Metagenomes via Parameter-Efficient Fine-Tuning",
+    "abstract": "Predicting clinical conditions from metagenomes typically relies on heuristic pipelines that reconstruct species-level abundance tables from raw reads against DNA reference databases, discarding signal from organisms absent from those databases and from sub-species and gene-level structure. We propose what is, to our knowledge, the first end-to-end embedding of a whole metagenome, not pooled from per-read embeddings: each metagenome's reads define a masked language modeling task, and the weights of a parameter-efficient fine-tuning (PEFT) of a shared genomic language model serve as a compact, reference-free embedding for standard classifiers. We introduce prefix delta self-attention, a deterministic map from the fitted PEFT state to a fixed-size vector, and compare it against representations built from the prefix, the low-rank updates, or their concatenation; a component ablation localizes the downstream signal in the prefix. Across four Pasolli cohorts, an abundance-table random forest attains the higher mean ROC-AUC on three of the four tasks, while on type 2 diabetes our embedding is higher by a small margin that is nonetheless consistent across all ten seeds (Holm-adjusted $p\\le0.02$); among the random-forest wins, only cirrhosis clearly exceeds run-to-run variation. On macro-$F_1$, which is more sensitive to the minority class, our embedding attains the higher mean on three of the four tasks. Although it does not yet outperform abundance tables, the method demonstrates that whole metagenomes can be embedded reference-free from their own reads, transposing the weights-as-representation idea to a new data type and opening a direction that reference-based pipelines cannot follow.",
+    "authors": [
+      "Theo Karaboghossian",
+      "Yann Chevaleyre",
+      "Kaiyuan Gong",
+      "Jean-Daniel Zucker"
+    ],
+    "published": "2026-12-04",
+    "primary": "cs.LG",
+    "pdf_url": "https://arxiv.org/pdf/2612.07352v1"
+  },
+  {
+    "paper_id": "P31",
+    "bibkey": "P31_Luo2024",
+    "arxiv_id": "2401.08358v1",
+    "title": "Hallucination Detection and Hallucination Mitigation: An Investigation",
+    "abstract": "Large language models (LLMs), including ChatGPT, Bard, and Llama, have achieved remarkable successes over the last two years in a range of different applications. In spite of these successes, there exist concerns that limit the wide application of LLMs. A key problem is the problem of hallucination. Hallucination refers to the fact that in addition to correct responses, LLMs can also generate seemingly correct but factually incorrect responses. This report aims to present a comprehensive review of the current literature on both hallucination detection and hallucination mitigation. We hope that this report can serve as a good reference for both engineers and researchers who are interested in LLMs and applying them to real world tasks.",
+    "authors": [
+      "Junliang Luo",
+      "Tianyu Li",
+      "Di Wu",
+      "Michael Jenkin",
+      "Steve Liu",
+      "Gregory Dudek"
+    ],
+    "published": "2024-01-16",
+    "primary": "cs.CL",
+    "pdf_url": "https://arxiv.org/pdf/2401.08358v1"
+  },
+  {
+    "paper_id": "P32",
+    "bibkey": "P32_Hu2025",
+    "arxiv_id": "2505.18581v1",
+    "title": "Removal of Hallucination on Hallucination: Debate-Augmented RAG",
+    "abstract": "Retrieval-Augmented Generation (RAG) enhances factual accuracy by integrating external knowledge, yet it introduces a critical issue: erroneous or biased retrieval can mislead generation, compounding hallucinations, a phenomenon we term Hallucination on Hallucination. To address this, we propose Debate-Augmented RAG (DRAG), a training-free framework that integrates Multi-Agent Debate (MAD) mechanisms into both retrieval and generation stages. In retrieval, DRAG employs structured debates among proponents, opponents, and judges to refine retrieval quality and ensure factual reliability. In generation, DRAG introduces asymmetric information roles and adversarial debates, enhancing reasoning robustness and mitigating factual inconsistencies. Evaluations across multiple tasks demonstrate that DRAG improves retrieval reliability, reduces RAG-induced hallucinations, and significantly enhances overall factual accuracy. Our code is available at https://github.com/Huenao/Debate-Augmented-RAG.",
+    "authors": [
+      "Wentao Hu",
+      "Wengyu Zhang",
+      "Yiyang Jiang",
+      "Chen Jason Zhang",
+      "Xiaoyong Wei",
+      "Qing Li"
+    ],
+    "published": "2025-05-24",
+    "primary": "cs.CL",
+    "pdf_url": "https://arxiv.org/pdf/2505.18581v1"
+  },
+  {
+    "paper_id": "P33",
+    "bibkey": "P33_Xie2026",
+    "arxiv_id": "2603.27253v2",
+    "title": "Mitigating Hallucination on Hallucination in RAG via Ensemble Voting",
+    "abstract": "Retrieval-Augmented Generation (RAG) aims to reduce hallucinations in Large Language Models (LLMs) by integrating external knowledge. However, RAG introduces a critical challenge: hallucination on hallucination,\" where flawed retrieval results mislead the generation model, leading to compounded hallucinations. To address this issue, we propose VOTE-RAG, a novel, training-free framework with a two-stage structure and efficient, parallelizable voting mechanisms. VOTE-RAG includes: (1) Retrieval Voting, where multiple agents generate diverse queries in parallel and aggregate all retrieved documents; (2) Response Voting, where multiple agents independently generate answers based on the aggregated documents, with the final output determined by majority vote. We conduct comparative experiments on six benchmark datasets. Our results show that VOTE-RAG achieves performance comparable to or surpassing more complex frameworks. Additionally, VOTE-RAG features a simpler architecture, is fully parallelizable, and avoids the problem drift\" risk. Our work demonstrates that simple, reliable ensemble voting is a superior and more efficient method for mitigating RAG hallucinations.",
+    "authors": [
+      "Zequn Xie",
+      "Zhengyang Sun"
+    ],
+    "published": "2026-03-28",
+    "primary": "cs.CL",
+    "pdf_url": "https://arxiv.org/pdf/2603.27253v2"
+  },
+  {
+    "paper_id": "P34",
+    "bibkey": "P34_Cao2021",
+    "arxiv_id": "2109.09784v2",
+    "title": "Hallucinated but Factual! Inspecting the Factuality of Hallucinations in Abstractive Summarization",
+    "abstract": "State-of-the-art abstractive summarization systems often generate \\emph{hallucinations}; i.e., content that is not directly inferable from the source text. Despite being assumed incorrect, we find that much hallucinated content is factual, namely consistent with world knowledge. These factual hallucinations can be beneficial in a summary by providing useful background information. In this work, we propose a novel detection approach that separates factual from non-factual hallucinations of entities. Our method utilizes an entity's prior and posterior probabilities according to pre-trained and finetuned masked language models, respectively. Empirical results suggest that our approach vastly outperforms two baselines %in both accuracy and F1 scores and strongly correlates with human judgments. % on factuality classification tasks. Furthermore, we show that our detector, when used as a reward signal in an off-line reinforcement learning (RL) algorithm, significantly improves the factuality of summaries while maintaining the level of abstractiveness.",
+    "authors": [
+      "Meng Cao",
+      "Yue Dong",
+      "Jackie Chi Kit Cheung"
+    ],
+    "published": "2021-08-30",
+    "primary": "cs.CL",
+    "pdf_url": "https://arxiv.org/pdf/2109.09784v2"
+  },
+  {
+    "paper_id": "P35",
+    "bibkey": "P35_Cherukuri2026",
+    "arxiv_id": "2604.04743v1",
+    "title": "Hallucination Basins: A Dynamic Framework for Understanding and Controlling LLM Hallucinations",
+    "abstract": "Large language models (LLMs) hallucinate: they produce fluent outputs that are factually incorrect. We present a geometric dynamical systems framework in which hallucinations arise from task-dependent basin structure in latent space. Using autoregressive hidden-state trajectories across multiple open-source models and benchmarks, we find that separability is strongly task-dependent rather than universal: factoid settings can show clearer basin separation, whereas summarization and misconception-heavy settings are typically less stable and often overlap. We formalize this behavior with task-complexity and multi-basin theorems, characterize basin emergence in L-layer transformers, and show that geometry-aware steering can reduce hallucination probability without retraining.",
+    "authors": [
+      "Kalyan Cherukuri",
+      "Lav R. Varshney"
+    ],
+    "published": "2026-04-06",
+    "primary": "cs.CL",
+    "pdf_url": "https://arxiv.org/pdf/2604.04743v1"
+  },
+  {
+    "paper_id": "P36",
+    "bibkey": "P36_Sayed2026",
+    "arxiv_id": "2609.04404v1",
+    "title": "The Anatomy of an ASR Hallucination",
+    "abstract": "ASR systems sometimes produce fluent text that is unrelated to the speech they receive. We view these hallucinations as one possible consequence of a broader grounding failure, in which the transcript is no longer adequately guided by the audio. To understand where this failure becomes possible, we study two independently trained Conformer-Large recognizers - one CTC and one RNN-T - under environmental degradation and speaker-background shift. In both models, the final encoder stage emerges as a critical boundary: bypassing the final block causes divergence on nearly every utterance, whereas bypassing middle blocks has little effect. At this same stage, the representations become more compact, text becomes readable by the trained decoder, and grapheme information becomes explicit. Importantly, the intervention produces garbled or repetitive output rather than fluent fabrication. Our result therefore identifies a mechanistic precondition for hallucination - the failure to produce adequately grounded output - not the complete origin of naturally occurring hallucinations. Together, the results reveal a consistent terminal-stage dependency for grounded recognition across two decoder families and multiple distribution shifts.",
+    "authors": [
+      "Hamees Sayed",
+      "Apoorv Singh",
+      "Kumar Aman",
+      "Akshat Mandloi"
+    ],
+    "published": "2026-09-03",
+    "primary": "cs.CL",
+    "pdf_url": "https://arxiv.org/pdf/2609.04404v1"
+  },
+  {
+    "paper_id": "P37",
+    "bibkey": "P37_Deemter2024",
+    "arxiv_id": "2401.07897v1",
+    "title": "The Pitfalls of Defining Hallucination",
+    "abstract": "Despite impressive advances in Natural Language Generation (NLG) and Large Language Models (LLMs), researchers are still unclear about important aspects of NLG evaluation. To substantiate this claim, I examine current classifications of hallucination and omission in Data-text NLG, and I propose a logic-based synthesis of these classfications. I conclude by highlighting some remaining limitations of all current thinking about hallucination and by discussing implications for LLMs.",
+    "authors": [
+      "Kees van Deemter"
+    ],
+    "published": "2024-01-15",
+    "primary": "cs.CL",
+    "pdf_url": "https://arxiv.org/pdf/2401.07897v1"
+  },
+  {
+    "paper_id": "P38",
+    "bibkey": "P38_Liu2025",
+    "arxiv_id": "2509.21473v1",
+    "title": "Are Hallucinations Bad Estimations?",
+    "abstract": "We formalize hallucinations in generative models as failures to link an estimate to any plausible cause. Under this interpretation, we show that even loss-minimizing optimal estimators still hallucinate. We confirm this with a general high probability lower bound on hallucinate rate for generic data distributions. This reframes hallucination as structural misalignment between loss minimization and human-acceptable outputs, and hence estimation errors induced by miscalibration. Experiments on coin aggregation, open-ended QA, and text-to-image support our theory.",
+    "authors": [
+      "Hude Liu",
+      "Jerry Yao-Chieh Hu",
+      "Jennifer Yuntong Zhang",
+      "Zhao Song",
+      "Han Liu"
+    ],
+    "published": "2025-09-25",
+    "primary": "cs.LG",
+    "pdf_url": "https://arxiv.org/pdf/2509.21473v1"
+  },
+  {
+    "paper_id": "P39",
+    "bibkey": "P39_Nguyen2025",
+    "arxiv_id": "2502.11306v1",
+    "title": "Smoothing Out Hallucinations: Mitigating LLM Hallucination with Smoothed Knowledge Distillation",
+    "abstract": "Large language models (LLMs) often suffer from hallucination, generating factually incorrect or ungrounded content, which limits their reliability in high-stakes applications. A key factor contributing to hallucination is the use of hard labels during training, which enforce deterministic supervision, encourage overconfidence, and disregard the uncertainty inherent in natural language. To address this, we propose mitigating hallucination through knowledge distillation (KD), where a teacher model provides smoothed soft labels to a student model, reducing overconfidence and improving factual grounding. We apply KD during supervised finetuning on instructional data, evaluating its effectiveness across LLMs from different families. Experimental results on summarization benchmarks demonstrate that KD reduces hallucination compared to standard finetuning while preserving performance on general NLP tasks. These findings highlight KD as a promising approach for mitigating hallucination in LLMs and improving model reliability.",
+    "authors": [
+      "Hieu Nguyen",
+      "Zihao He",
+      "Shoumik Atul Gandre",
+      "Ujjwal Pasupulety",
+      "Sharanya Kumari Shivakumar",
+      "Kristina Lerman"
+    ],
+    "published": "2025-02-16",
+    "primary": "cs.CL",
+    "pdf_url": "https://arxiv.org/pdf/2502.11306v1"
+  },
+  {
+    "paper_id": "P40",
+    "bibkey": "P40_Hong2024",
+    "arxiv_id": "2404.05904v2",
+    "title": "The Hallucinations Leaderboard -- An Open Effort to Measure Hallucinations in Large Language Models",
+    "abstract": "Large Language Models (LLMs) have transformed the Natural Language Processing (NLP) landscape with their remarkable ability to understand and generate human-like text. However, these models are prone to ``hallucinations'' -- outputs that do not align with factual reality or the input context. This paper introduces the Hallucinations Leaderboard, an open initiative to quantitatively measure and compare the tendency of each model to produce hallucinations. The leaderboard uses a comprehensive set of benchmarks focusing on different aspects of hallucinations, such as factuality and faithfulness, across various tasks, including question-answering, summarisation, and reading comprehension. Our analysis provides insights into the performance of different models, guiding researchers and practitioners in choosing the most reliable models for their applications.",
+    "authors": [
+      "Giwon Hong",
+      "Aryo Pradipta Gema",
+      "Rohit Saxena",
+      "Xiaotang Du",
+      "Ping Nie",
+      "Yu Zhao",
+      "Laura Perez-Beltrachini",
+      "Max Ryabinin",
+      "Xuanli He",
+      "Cl\u00e9mentine Fourrier",
+      "Pasquale Minervini"
+    ],
+    "published": "2024-04-08",
+    "primary": "cs.CL",
+    "pdf_url": "https://arxiv.org/pdf/2404.05904v2"
+  }
+]
