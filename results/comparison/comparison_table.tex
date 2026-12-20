@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\caption{Base vs.\ LoRA RAG on the 44-question benchmark (raw model output; $\uparrow$ higher is better).}
+\label{tab:ablation}
+\small
+\begin{tabular}{lccc}
+\toprule
+Metric & Base & LoRA & $\Delta$ \\
+\midrule
+Format compliance $\uparrow$ & 0.227 & \textbf{0.864} & +0.636 \\
+Citation validity $\uparrow$ & 1.000 & 0.979 & -0.021 \\
+[PaperID, Sec] citation precision $\uparrow$ & 1.000 & 0.609 & -0.391 \\
+Gold-section citation recall $\uparrow$ & 0.031 & \textbf{0.543} & +0.512 \\
+Faithfulness (NLI claim support) $\uparrow$ & 0.000 & \textbf{0.128} & +0.128 \\
+Cross-paper conflation rate $\downarrow$ & 0.000 & 0.000 & +0.000 \\
+ROUGE-L F1 $\uparrow$ & 0.351 & \textbf{0.379} & +0.028 \\
+BERTScore F1 $\uparrow$ & 0.353 & 0.289 & -0.064 \\
+Out-of-scope refusal accuracy $\uparrow$ & 0.700 & \textbf{1.000} & +0.300 \\
+False refusal rate $\downarrow$ & 0.059 & 0.324 & +0.265 \\
+\bottomrule
+\end{tabular}
+\end{table}

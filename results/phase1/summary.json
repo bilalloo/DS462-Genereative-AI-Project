@@ -1,0 +1,26 @@
+{
+  "encoder": {
+    "variant": "encoder",
+    "params": 2871555,
+    "test_loss": 0.5229865580134921,
+    "test_acc": 0.8066666666666666,
+    "final_train": 0.004435972809377644,
+    "final_val": 1.0117635757791705
+  },
+  "decoder": {
+    "variant": "decoder",
+    "params": 2870976,
+    "test_loss": 5.130227806113398,
+    "test_ppl": 169.05562556360428,
+    "final_train": 5.039436323267151,
+    "final_val": 5.115337876323472
+  },
+  "seq2seq": {
+    "variant": "seq2seq",
+    "params": 4651776,
+    "test_loss": 5.027499723486619,
+    "test_ppl": 152.55111549909552,
+    "final_train": 3.2586610404373144,
+    "final_val": 5.149231015165243
+  }
+}
