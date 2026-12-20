@@ -1,0 +1,117 @@
+\documentclass[conference]{IEEEtran}
+% Compile on Overleaf (pdfLaTeX). Run `python report/fill_report.py` first so generated/ and figures/ are filled.
+\usepackage{graphicx,booktabs,amsmath,amssymb,xcolor,url,tikz,multirow}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\fig}[2]{\IfFileExists{figures/#1}{\includegraphics[width=#2]{figures/#1}}{\fbox{\parbox{#2}{\centering\small missing \detokenize{figures/#1} -- run fill\_report.py}}}}
+\graphicspath{{figures/}}
+
+\begin{document}
+\title{A Grounded Academic Research Copilot:\\Transformers from Scratch, Cited RAG, and QLoRA Adaptation}
+
+\author{
+\IEEEauthorblockN{Muhammad Bilal \quad \todo{Member 2} \quad \todo{Member 3}}
+\IEEEauthorblockA{Faculty of Computer Science \& Engineering, GIK Institute of Engineering Sciences and Technology\\
+DS462 Generative AI with LLMs -- Track 1: Scientific Literature Q\&A}
+}
+\maketitle
+
+\begin{abstract}
+We build an end-to-end assistant that answers questions about a corpus of 40 open-access arXiv papers on retrieval augmentation, parameter-efficient fine-tuning and hallucination. It extracts baselines and limitations and drafts related-work paragraphs, and every claim carries a \texttt{[PaperID, Section]} citation. The system has three parts. First, three minimal Transformers (encoder-only, decoder-only, encoder--decoder) are implemented from scratch for topic classification, language modelling and TL;DR generation. Second, a retrieval-augmented generation pipeline uses section-aware chunking, hybrid dense+BM25 retrieval, a calibrated similarity fallback and citation validation. Third, a 4-bit QLoRA adapter on Qwen2.5-1.5B-Instruct is trained on \todo{N} curated cited-answer examples. On a manually verified \todo{N}-question benchmark, the adapter changes format compliance from \todo{x} to \todo{y} and NLI faithfulness from \todo{x} to \todo{y} (Table~\ref{tab:ablation}). We analyse the remaining failure modes, mainly \todo{dominant failure}.
+\end{abstract}
+
+\section{Introduction}
+Researchers who survey a field must locate baselines, limitations and claims across many papers and cite them precisely. General chat LLMs hallucinate references and mix up papers. We target three properties: (i) \emph{grounding}, meaning answers come only from the indexed papers; (ii) \emph{attribution}, meaning every sentence cites a paper and a section; and (iii) \emph{abstention}, meaning the system refuses out-of-scope or unsupported questions. The project also covers the foundations (attention and masking, Phase~1) and model adaptation (PEFT, Phase~3), as required by the CEP attributes WP1--WP8.
+
+\section{System Architecture}
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[node distance=4mm and 6mm, font=\scriptsize,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=8mm, inner sep=3pt, fill=white},
+  data/.style={box, fill=gray!10}, guard/.style={box, fill=red!8, draw=red!50!black},
+  lora/.style={box, fill=blue!8, draw=blue!50!black}, ar/.style={-{Stealth[length=2mm]}, thick}]
+\node[data] (pdf) {arXiv PDFs\\+ metadata};
+\node[box, right=of pdf] (ing) {PyMuPDF parse\\clean, de-hyphenate};
+\node[box, right=of ing] (sec) {section detection\\(canonical labels)};
+\node[box, right=of sec] (chk) {chunk within section\\220w, 40w overlap};
+\node[box, right=of chk] (emb) {bge-small-en-v1.5\\FAISS IP + BM25};
+\node[data, below=10mm of pdf] (q) {user query};
+\node[box, right=of q] (ret) {hybrid RRF top-$k$\\section boost, paper filter};
+\node[guard, right=of ret] (th) {max cosine\\$<\tau$ ?};
+\node[box, right=of th] (pr) {prompt: rules +\\\texttt{[Pxx, Sec]} context};
+\node[lora, right=of pr] (llm) {Qwen2.5-1.5B\\+ QLoRA adapter};
+\node[guard, right=of llm] (val) {citation validation\\strict fallback};
+\node[box, below=6mm of val] (ver) {NLI claim\\verification};
+\node[guard, below=6mm of th] (fb) {``Insufficient\\evidence''};
+\node[data, below=6mm of llm] (ans) {cited answer};
+\draw[ar] (pdf)--(ing); \draw[ar] (ing)--(sec); \draw[ar] (sec)--(chk); \draw[ar] (chk)--(emb);
+\draw[ar] (q)--(ret); \draw[ar] (emb.south) |- ([yshift=3mm]ret.north) -- (ret.north);
+\draw[ar] (ret)--(th); \draw[ar] (th)--node[above]{no}(pr); \draw[ar] (th)--node[right]{yes}(fb);
+\draw[ar] (pr)--(llm); \draw[ar] (llm)--(val); \draw[ar] (val)--(ver); \draw[ar] (ver)--(ans);
+\node[lora, below=12mm of q, xshift=8mm] (sft) {Phase 3: teacher-generated, filtered,\\manually verified SFT set $\rightarrow$ QLoRA};
+\draw[ar, dashed, blue!50!black] (sft.east) -| (llm.south west);
+\end{tikzpicture}
+\caption{Integrated system. Red boxes are guardrails; the blue path is the Phase~3 adapter that is plugged into the Phase~2 pipeline.}
+\label{fig:arch}
+\end{figure*}
+Fig.~\ref{fig:arch} shows the integrated system. A single configuration object holds every hyperparameter. The same prompt builder (\texttt{prompts.py}) is used for inference and to create the fine-tuning data, so the adapter is trained on exactly the format it will see.
+
+\section{Phase 1: Transformers from Scratch}
+\textbf{Data.} We use 4{,}500 arXiv abstracts labelled by primary category (cs.CL$\rightarrow$NLP, cs.CV$\rightarrow$CV, cs.LG$\rightarrow$ML), split 80/10/10. A word-level tokenizer written from scratch keeps the 8k most frequent words plus \texttt{<pad>}, \texttt{<unk>}, \texttt{<bos>}, \texttt{<eos>}, \texttt{<cls>}. For the TL;DR task the paper title serves as the one-line target.
+
+\textbf{Architecture.} All variants share our own modules: scaled token embeddings ($\sqrt{d}$), sinusoidal positional encoding, multi-head attention $\mathrm{softmax}(QK^\top/\sqrt{d_h}+M)V$ with $H{=}4$ heads, a GELU FFN, and Pre-LayerNorm residual blocks~\cite{vaswani2017,rush2018}. Masks are boolean tensors broadcast to $(B,H,T,S)$, and blocked positions are set to $-\infty$ before the softmax. The \emph{padding mask} $(B,1,1,S)$ hides \texttt{<pad>} keys. The \emph{causal mask} is lower-triangular $(1,1,T,T)$, and the decoder self-attention uses their conjunction. In the encoder--decoder, cross-attention takes queries from the decoder and keys/values from the encoder memory under the \emph{source} padding mask. Output projections are tied to the embeddings. Unit tests check that changing future tokens leaves past logits unchanged and that extra padding leaves outputs unchanged (\texttt{test\_masks.py}).
+
+\input{generated/phase1_table.tex}
+\begin{figure}[t]\centering
+\fig{p1_encoder_loss.png}{0.32\linewidth}\hfill\fig{p1_decoder_loss.png}{0.32\linewidth}\hfill\fig{p1_seq2seq_loss.png}{0.32\linewidth}
+\caption{Phase 1 training/validation loss: encoder (with val.\ accuracy), decoder LM, encoder--decoder.}
+\label{fig:p1}
+\end{figure}
+\textbf{Results.} Table~\ref{tab:phase1} and Fig.~\ref{fig:p1} show the results. \todo{2--3 sentences in your own words: does each model converge, where does validation loss flatten or overfit, and what do the sanity checks in results/phase1/*\_samples.md show (e.g.\ CV/ML confusion, generic decoder continuations, TL;DRs that copy title-like phrases)?}
+
+\section{Phase 2: Retrieval and Grounding Design}
+\textbf{Ingestion.} PyMuPDF extracts text blocks in content-stream order, which follows two-column layouts. Cleaning fixes ligatures, removes the arXiv side stamp, drops running headers and footers (lines repeated on more than 40\% of pages) and bare page numbers, and rejoins words hyphenated across lines. Headings, numbered or known names, are mapped to nine canonical sections; an unknown numbered heading after the introduction is labelled \emph{Method}, and parsing stops at \emph{References}.
+
+\textbf{Chunking.} Windows of 220 words with 40 words of overlap are cut \emph{within} a section, so each chunk has exactly one section label and the \texttt{[PaperID, Sec]} citation is always well defined. Each chunk stores its id, paper, section, page range and title. The embedded text is prefixed with the title and section.
+
+\textbf{Retrieval.} bge-small-en-v1.5~\cite{bge} embeddings (with the query instruction) are L2-normalised and stored in a FAISS \texttt{IndexFlatIP}, which gives exact cosine search. BM25 runs over the same chunks. The hybrid mode fuses the two rankings with reciprocal rank fusion ($k{=}60$)~\cite{rrf}. A rule-based \emph{section intent} detector (e.g.\ ``limitations''$\rightarrow$Limitations/Conclusion, ``baselines''$\rightarrow$Experiments/Results) adds $+0.05$ to the cosine score of matching chunks, and an explicit ``P07'' in the query restricts retrieval to that paper.
+
+\textbf{Guardrails.} (1)~If the top-1 dense cosine similarity is below $\tau$, the system returns the fallback without calling the LLM. BM25 is not thresholded because its scores are not comparable across queries. We set $\tau{=}$\todo{value} by maximising balanced accuracy on the benchmark (Fig.~\ref{fig:th}). (2)~The system prompt requires a citation on every sentence, forbids outside knowledge and cross-paper merging, and fixes the fallback string. (3)~Citations whose (paper, section) is not in the context are removed. In strict mode an answer left without a valid citation becomes the fallback. (4)~An NLI cross-encoder checks each claim against the chunks it cites (bonus).
+
+\begin{figure}[t]\centering\fig{threshold.png}{0.85\linewidth}
+\caption{Top-1 similarity for answerable vs.\ out-of-scope questions and the chosen threshold $\tau$.}\label{fig:th}\end{figure}
+
+\textbf{Benchmark.} Starting from LLM-drafted questions over chunks sampled across sections, we built \todo{N} questions: \todo{n} single-paper factual/section/extraction, \todo{n} cross-paper or related-work, and 10 out-of-scope. Each question has gold chunk ids, gold (paper, section) pairs and an evidence sentence. All rows were manually checked: \todo{k edited, m removed}.
+
+\input{generated/retrieval_table.tex}
+\input{generated/ablation_table.tex}
+\textbf{Retrieval results.} Table~\ref{tab:retr} reports the retrieval scores and Table~\ref{tab:retrieval} the chunk-size ablation. \todo{Interpret in your own words: does hybrid beat dense and BM25, and on which question types? How does chunk size trade recall against precise citation and context length (WP2)?}
+
+\section{Phase 3: QLoRA Adaptation}
+\textbf{Dataset.} A teacher model (Qwen2.5-3B-Instruct) writes one question per sampled chunk. The Phase~2 retriever then builds a realistic context with distractors, into which the source chunk is inserted at a random position, and the teacher answers under the same system prompt. Automatic filters keep an answer only if it is format-compliant, cites only chunks in the context, cites the source chunk, and passes a lexical support check. Negatives use the same question with the source paper removed, and their target is the fallback string. Related-work examples use contexts that span at least two papers. Benchmark gold chunks are excluded to prevent leakage. \input{generated/sft_stats.tex}
+
+\textbf{Training.} We fine-tune with 4-bit NF4 quantisation and double quantisation~\cite{qlora}, adding LoRA~\cite{lora} adapters $W'{=}W+\frac{\alpha}{r}BA$ ($B$ initialised to zero) to all attention and MLP projections. The loss is computed only on the assistant tokens. Table~\ref{tab:lora} lists the configuration and Fig.~\ref{fig:lora} the loss. \todo{Justify r/alpha in one or two sentences, e.g.\ r=16 is enough for a format/style change, and alpha/r=2 is the common setting; mention any r=8 vs 16 run you did.}
+\input{generated/lora_table.tex}
+\begin{figure}[t]\centering\fig{lora_loss.png}{0.85\linewidth}\caption{QLoRA train/validation loss (answer tokens only).}\label{fig:lora}\end{figure}
+
+\section{Evaluation: Base RAG vs.\ LoRA RAG}
+Both systems use the same retriever, threshold, $k{=}5$ and benchmark, and differ only in the adapter. Metrics are computed on the raw model output. \emph{Format compliance}: every claim carries a well-formed citation, or the answer is exactly the fallback. \emph{Citation validity}: cited (paper, section) is in the context. \emph{Citation precision/recall}: measured against the gold (paper, section) pairs. \emph{Faithfulness}: the share of claims entailed by a cited chunk (NLI). \emph{Conflation}: claims supported only by a \emph{different} paper than the one cited. We also report ROUGE-L, BERTScore~\cite{bertscore}, refusal accuracy on out-of-scope questions and the false-refusal rate.
+\input{generated/comparison_table.tex}
+\begin{figure}[t]\centering\fig{comparison_bars.png}{\linewidth}\caption{Base vs.\ LoRA RAG across metrics.}\label{fig:cmp}\end{figure}
+\todo{3--4 sentences in your own words: which metrics improved or worsened and why (e.g.\ the adapter learned the citation format and abstention; faithfulness rose or fell; did false refusals rise because the model over-abstains?). Mention latency.}
+
+\section{Error Analysis}
+We inspected every failure in \texttt{results/comparison/failure\_cases.md} and grouped them by root cause. \todo{For EACH of 2--3 concrete cases: the question, what the system answered, the root cause traced through the pipeline (parsing $\rightarrow$ chunking $\rightarrow$ retrieval $\rightarrow$ generation), and the fix you would make. Typical Track~1 causes:}
+\begin{itemize}
+\item \textbf{Case 1 -- Retrieval miss / wrong section.} \todo{e.g.\ a ``limitations'' question where the limitations are in an unnumbered paragraph inside the Conclusion; section detection mislabels it, so the section boost points elsewhere.}
+\item \textbf{Case 2 -- Cross-paper conflation.} \todo{e.g.\ a related-work answer attributes P12's result to P05 because both chunks were in the context; the NLI check flags it.}
+\item \textbf{Case 3 -- Threshold edge case.} \todo{e.g.\ an out-of-scope question with domain words (``LoRA for protein folding'') passes $\tau$, and the model answers from loosely related chunks.}
+\end{itemize}
+
+\section{Limitations and Conclusion}
+Section detection is heuristic and fails on unusual layouts. Equations, tables and figures are lost in text extraction. The benchmark is small and was drafted by an LLM, although every row was checked by hand. NLI faithfulness is itself an imperfect judge. The training data come from a 3B teacher, which caps the quality of what the adapter can learn. \todo{One or two sentences of conclusion with your headline numbers and what you would do next.}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

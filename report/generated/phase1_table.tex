@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\caption{Phase 1 models ($d_{model}{=}192$, 3 layers, 4 heads, $d_{ff}{=}768$, max length 192) on held-out test splits.}
+\label{tab:phase1}
+\small
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccc}
+\toprule
+Variant & Params & Train loss & Best val & Test \\
+\midrule
+Encoder-only (BERT-style) & -- & -- & -- & \textit{run train.py} \\
+Decoder-only (GPT-style) & -- & -- & -- & \textit{run train.py} \\
+Enc--Dec (T5-style) & -- & -- & -- & \textit{run train.py} \\
+\bottomrule
+\end{tabular}}
+\end{table}
